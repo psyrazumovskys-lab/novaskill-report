@@ -97,6 +97,8 @@
   input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:99px;
     background:linear-gradient(90deg,var(--bad) 0%,var(--bad) 25%,var(--warn) 25%,var(--warn) 33%,var(--ok) 33%,var(--ok) 100%)}
   input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #0b0f16;margin-top:-8px;box-shadow:0 2px 10px rgba(0,0,0,.6)}
+  #hrs::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--acc2),var(--acc))}
+  #hrs::-moz-range-track{background:linear-gradient(90deg,var(--acc2),var(--acc))}
   input[type=range]::-moz-range-track{height:10px;border-radius:99px;
     background:linear-gradient(90deg,var(--bad) 0%,var(--bad) 25%,var(--warn) 25%,var(--warn) 33%,var(--ok) 33%,var(--ok) 100%)}
   input[type=range]::-moz-range-thumb{width:22px;height:22px;border:3px solid #0b0f16;border-radius:50%;background:#fff}
@@ -116,6 +118,11 @@
   .load .v{font-size:22px;font-weight:740;letter-spacing:-.4px}
   .load .n{color:var(--muted);font-size:12.5px;margin-top:4px}
   .staff{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+  .assumption{margin-top:16px;background:linear-gradient(180deg,#182233,#131b28);border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:var(--r);padding:18px 20px}
+  .assumption-label{color:var(--muted);font-size:13px}
+  .assumption-value{font-size:clamp(20px,3.4vw,26px);font-weight:740;letter-spacing:-.4px;margin-top:4px}
+  .assumption-value .unit{font-size:.55em;font-weight:600;color:var(--muted);letter-spacing:0}
+  .btn.tiny{padding:9px 14px;font-size:13px;border-radius:10px}
   .sc{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative;overflow:hidden}
   .sc::after{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
   .sc .num{font-size:clamp(30px,5.6vw,42px);font-weight:780;letter-spacing:-1.4px;line-height:1}
@@ -183,7 +190,7 @@
 <main>
 <section class="wrap" id="top">
   <h1>Аутсорс не справляется со <em>вечерним потоком</em>.<br>Сколько людей нужно своему отделу?</h1>
-  <p class="lead">Июнь–август 2026, EdTech-компания NovaSkill. Поток вырос на 91 %, а медиана первого касания держится на 8 ч 40 мин — при том что 64 % обращений приходят с 18:30 до 22:30. Ниже — цифры, воронка и расчёт штата: от 6,9 менеджера в смене по чистой нагрузке до 13 человек в штате с резервом.</p>
+  <p class="lead">Июнь–август 2026, EdTech-компания NovaSkill. Поток вырос на 91 %, а медиана первого касания держится на 8 ч 40 мин — при том что 64 % обращений приходят с 18:30 до 22:30. Ниже — цифры, воронка и расчёт штата: от <span id="leadShift">7</span> менеджеров в смене по чистой нагрузке до <span id="leadReserve">13</span> человек в штате с резервом.</p>
 
   <div class="hero-grid">
     <div class="metric bad">
@@ -318,7 +325,7 @@
         <div class="n">попыток звонка на менеджера в день</div>
       </div>
     </div>
-    <div style="color:var(--muted);font-size:12.5px;margin-top:14px">Ёмкость одного менеджера — 7 полезных часов за смену. Выше 7 ч на человека начинается дефицит: люди не успевают, первое касание уезжает в часы.</div>
+    <div style="color:var(--muted);font-size:12.5px;margin-top:14px">Ёмкость одного менеджера — <span id="capNote">7,0</span> полезных часов за смену. Выше <span id="capNote2">7,0</span> ч на человека начинается дефицит: люди не успевают, первое касание уезжает в часы.</div>
     <div class="outsource-note">Как сейчас на аутсорсе: <b>12</b> менеджеров в штате, <b>9,2</b> в смене, на одного менеджера — <b>118</b> сообщений и <b>96</b> попыток звонка в день, <b>128</b> минут телефона и <b>6,2</b> часа фиксированной активности при 8-часовой смене.</div>
   </div>
 </section>
@@ -326,24 +333,36 @@
 <section class="wrap" id="staff">
   <div class="h2">
     <h2>Сколько человек нужно</h2>
-    <span class="hint">расчёт из 48 часов работы в день и 7 часов на смену</span>
+    <span class="hint">расчёт из 48 часов работы в день и <span id="hintHours">7,0</span> часов на смену</span>
+  </div>
+
+  <div class="assumption">
+    <div class="slider-head">
+      <div>
+        <div class="assumption-label">Полезных часов на менеджера за смену</div>
+        <div class="assumption-value"><span id="hrsVal">7,0</span> <span class="unit">ч из 8</span></div>
+      </div>
+      <button class="btn ghost tiny" id="hrsFact" type="button">Взять 6,2 ч — факт аутсорса</button>
+    </div>
+    <input id="hrs" type="range" min="5" max="8" step="0.1" value="7" aria-label="Полезных часов на менеджера за смену">
+    <div class="scale"><span>5 ч</span><span>6,2 ч — фактическая активность аутсорса</span><span>8 ч</span></div>
   </div>
 
   <div class="staff">
     <div class="sc">
       <div class="num" id="staffShift">7</div>
       <div class="cap">человек в смене</div>
-      <div class="note">Расчётная потребность: 48 ч полезной работы ÷ 7 ч на смену = 6,9 смены в день.</div>
+      <div class="note" id="staffShiftNote">48 ч полезной работы ÷ 7,0 ч на смену = 6,9 смены в день → 7.</div>
     </div>
     <div class="sc">
       <div class="num" id="staffBase">10</div>
       <div class="cap">базовый штат при графике 5/2</div>
-      <div class="note">6,9 смены × 7 дней ÷ 5 рабочих дней на человека = 9,6 → 10 человек.</div>
+      <div class="note" id="staffBaseNote">7 смены × 7 дней ÷ 5 рабочих дней = 9,8 → 10 человек.</div>
     </div>
     <div class="sc">
       <div class="num" id="staffReserve">13</div>
       <div class="cap">с резервом на отпуска, болезни и пики</div>
-      <div class="note">+25 % к базе: подмена в отпусках, больничные и дни запуска с пиком до 690 контактов.</div>
+      <div class="note" id="staffReserveNote">+25 % к базе: подмена в отпусках, больничные и дни запуска с пиком до 690 контактов.</div>
     </div>
   </div>
 
@@ -380,7 +399,7 @@
       <div class="ins" style="border-left-color:var(--warn)"><div class="t">Главный риск</div><div class="d">Нанять 13 человек «на средний поток» — и разориться на днях запуска, где поток ×4. Поэтому резерв и гибкий график, а не «штат под пик».</div></div>
     </div>
     <div class="sensitivity">
-      <b>Проверка допущения.</b> В расчёте выше — 7 полезных часов на смену, как в условиях задачи. Если считать по фактической активности аутсорса — <b>6,2 часа</b> из восьми, — потребность вырастает до <b>8</b> менеджеров в смене, <b>11</b> в штате при 5/2 и <b>14</b> с резервом на отпуска и пики.
+      <b>Как это читать.</b> Расчёт ниже опирается на допущение о полезных часах за смену. По условиям задачи это 7 ч, но фактическая активность аутсорса из тех же данных — 6,2 ч. Допущение можно менять на странице, в блоке «Сколько человек нужно».
     </div>
     <a href="#top" class="totop" data-close>↑ Вернуться к началу</a>
   </div>
@@ -423,7 +442,7 @@
   var CURRENT = { staff: 12, perShift: 9.2, calls: 96, msgs: 118, phoneMin: 128, activity: 6.2 };
   var DAILY_NEED_HOURS = 48;
   var HOURS_PER_SHIFT = 7;
-  var state = { period: 'aug', funnel: 'warm', managers: 7 };
+  var state = { period: 'aug', funnel: 'warm', managers: 7, hours: HOURS_PER_SHIFT };
 
   function fmt(n) { return String(n).replace('.', ','); }
   function pct(a, b) { return Math.round((a / b - 1) * 100); }
@@ -489,6 +508,7 @@
   /* ---------- нагрузка ---------- */
   function renderLoad() {
     var n = state.managers;
+    var cap = state.hours;
     var hours = DAILY_NEED_HOURS / n;
     var msgs = Math.round(CURRENT.msgs * CURRENT.perShift / n);
     var calls = Math.round(CURRENT.calls * CURRENT.perShift / n);
@@ -500,18 +520,34 @@
 
     var st = $('status');
     var cls, txt;
-    if (hours > HOURS_PER_SHIFT) { cls = 'deficit'; txt = 'Дефицит'; }
-    else if (hours >= HOURS_PER_SHIFT * 0.9) { cls = 'balance'; txt = 'Баланс'; }
+    if (hours > cap) { cls = 'deficit'; txt = 'Дефицит'; }
+    else if (hours >= cap * 0.9) { cls = 'balance'; txt = 'Баланс'; }
     else { cls = 'reserve'; txt = 'Резерв'; }
     st.className = 'status ' + cls;
     st.textContent = txt;
+  }
 
-    var shiftNeed = Math.ceil(DAILY_NEED_HOURS / HOURS_PER_SHIFT);
-    var base = Math.ceil(shiftNeed * 7 / 5);
+  /* ---------- штат (зависит от допущения о часах) ---------- */
+  function renderStaff() {
+    var h = state.hours;
+    var shiftNeed = Math.ceil(DAILY_NEED_HOURS / h);
+    var exact = DAILY_NEED_HOURS / h;
+    var base = Math.ceil(exact * 7 / 5);
     var reserve = Math.ceil(base * 1.25);
+
     $('staffShift').textContent = shiftNeed;
     $('staffBase').textContent = base;
     $('staffReserve').textContent = reserve;
+    $('hrsVal').textContent = fmt(h.toFixed(1));
+    $('hintHours').textContent = fmt(h.toFixed(1));
+    $('leadShift').textContent = shiftNeed;
+    $('leadReserve').textContent = reserve;
+    $('capNote').textContent = fmt(h.toFixed(1));
+    $('capNote2').textContent = fmt(h.toFixed(1));
+
+    $('staffShiftNote').textContent = '48 ч полезной работы ÷ ' + fmt(h.toFixed(1)) + ' ч на смену = ' + fmt(exact.toFixed(1)) + ' смены в день → ' + shiftNeed + '.';
+    $('staffBaseNote').textContent = fmt(exact.toFixed(1)) + ' смены × 7 дней ÷ 5 рабочих дней = ' + fmt((exact * 7 / 5).toFixed(1)) + ' → ' + base + ' человек.';
+    $('staffReserveNote').textContent = '+25 % к базе: ' + base + ' → ' + reserve + ' (подмена в отпусках, больничные и дни запуска с пиком до 690 контактов).';
   }
 
   /* ---------- сегменты ---------- */
@@ -534,6 +570,21 @@
     renderLoad();
   });
 
+  $('hrs').addEventListener('input', function (e) {
+    state.hours = Number(e.target.value);
+    renderStaff();
+    renderLoad();
+  });
+
+  $('hrsFact').addEventListener('click', function () {
+    state.hours = 6.2;
+    var r = $('hrs');
+    r.value = '6.2';
+    renderStaff();
+    renderLoad();
+    r.focus();
+  });
+
   /* ---------- модалка ---------- */
   var modal = $('recoModal');
   function openModal() {
@@ -553,6 +604,7 @@
 
   renderPeriod();
   renderFunnel();
+  renderStaff();
   renderLoad();
 })();
 </script>
