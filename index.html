@@ -149,6 +149,8 @@
   .sheet li b{color:var(--acc)}
   .close{position:absolute;top:14px;right:14px;background:#0d131d;border:1px solid var(--line);color:var(--muted);width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:17px;line-height:1}
   .close:hover{color:var(--txt)}
+  .sensitivity{margin-top:16px;padding:14px 16px;border-radius:12px;background:#0f1520;border:1px solid var(--line);border-left:3px solid var(--warn);color:var(--muted);font-size:13px;line-height:1.6}
+  .sensitivity b{color:var(--txt);font-weight:650}
   .totop{display:inline-block;margin-top:8px;color:var(--acc);text-decoration:none;font-weight:600;font-size:14px}
   @media (max-width:820px){
     .grid2{grid-template-columns:1fr}
@@ -376,6 +378,9 @@
     <div class="insights" style="grid-template-columns:1fr 1fr;margin-top:18px">
       <div class="ins"><div class="t">Что даёт переход</div><div class="d">Скорость ответа перестаёт зависеть от чужого графика. При воронке горячих (61 % → заказ, 43 % → оплата) каждая ускоренная заявка — прямой плюс к выручке.</div></div>
       <div class="ins" style="border-left-color:var(--warn)"><div class="t">Главный риск</div><div class="d">Нанять 13 человек «на средний поток» — и разориться на днях запуска, где поток ×4. Поэтому резерв и гибкий график, а не «штат под пик».</div></div>
+    </div>
+    <div class="sensitivity">
+      <b>Проверка допущения.</b> В расчёте выше — 7 полезных часов на смену, как в условиях задачи. Если считать по фактической активности аутсорса — <b>6,2 часа</b> из восьми, — потребность вырастает до <b>8</b> менеджеров в смене, <b>11</b> в штате при 5/2 и <b>14</b> с резервом на отпуска и пики.
     </div>
     <a href="#top" class="totop" data-close>↑ Вернуться к началу</a>
   </div>
