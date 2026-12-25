@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NovaSkill · Свой отдел продаж вместо аутсорса — расчёт и решение</title>
+<meta name="description" content="Интерактивный отчёт: стоит ли уводить продажи с аутсорса в свой отдел и сколько менеджеров нужно — расчёт по данным июня–августа 2026.">
+<meta name="theme-color" content="#0b0f16">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NovaSkill · Свой отдел продаж вместо аутсорса">
+<meta property="og:description" content="8 ч 40 мин — медиана первого касания. 64 % лидов приходят вечером. Расчёт: 7 менеджеров в смене, 13 человек в штате с резервом.">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NovaSkill · Свой отдел продаж вместо аутсорса">
+<meta name="twitter:description" content="Интерактивный отчёт: 7 менеджеров в смене, 13 в штате с резервом. Стоит ли уходить с аутсорса.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f16'/%3E%3Cpath d='M32 12 L52 22 V42 L32 52 L12 42 V22 Z' fill='none' stroke='%235eead4' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23818cf8'/%3E%3C/svg%3E">
 <style>
   :root{
     --bg:#0b0f16; --bg2:#0f1520; --card:#141c29; --card2:#182233;
@@ -86,9 +96,16 @@
   input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:99px;
     background:linear-gradient(90deg,var(--bad) 0%,var(--bad) 25%,var(--warn) 25%,var(--warn) 33%,var(--ok) 33%,var(--ok) 100%)}
   input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #0b0f16;margin-top:-8px;box-shadow:0 2px 10px rgba(0,0,0,.6)}
-  input[type=range]::-moz-range-track{height:10px;border-radius:99px;background:#1a2434}
+  input[type=range]::-moz-range-track{height:10px;border-radius:99px;
+    background:linear-gradient(90deg,var(--bad) 0%,var(--bad) 25%,var(--warn) 25%,var(--warn) 33%,var(--ok) 33%,var(--ok) 100%)}
   input[type=range]::-moz-range-thumb{width:22px;height:22px;border:3px solid #0b0f16;border-radius:50%;background:#fff}
   .scale{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:2px}
+  .zones-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px}
+  .outsource-note{margin-top:12px;padding:12px 14px;border-radius:11px;background:#0f1520;border:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.55}
+  .outsource-note b{color:var(--txt);font-weight:650}
+  .zl{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+  .zl::before{content:"";width:9px;height:9px;border-radius:3px;display:inline-block}
+  .zl-deficit::before{background:var(--bad)} .zl-balance::before{background:var(--warn)} .zl-reserve::before{background:var(--ok)}
   .status{display:inline-flex;align-items:center;gap:9px;padding:9px 15px;border-radius:999px;font-weight:700;font-size:14px;margin-top:16px}
   .status.deficit{background:rgba(251,113,133,.14);color:var(--bad);border:1px solid rgba(251,113,133,.4)}
   .status.balance{background:rgba(251,191,36,.14);color:var(--warn);border:1px solid rgba(251,191,36,.4)}
@@ -168,7 +185,7 @@
   <div class="hero-grid">
     <div class="metric bad">
       <div class="k">8 ч 40 мин</div>
-      <div class="l">медиана первого касания. За 15 минут отвечают только 6 % обращений</div>
+      <div class="l">медиана первого касания. За 15 минут успевают ответить только 6 % обращений, за 3 рабочих часа — 34 %</div>
     </div>
     <div class="metric warn">
       <div class="k">64 %</div>
@@ -282,6 +299,7 @@
 
     <input id="mgr" type="range" min="4" max="16" step="1" value="7" aria-label="Менеджеров в смене">
     <div class="scale"><span>4</span><span>7 — расчётная потребность</span><span>9,2 — сейчас на аутсорсе</span><span>16</span></div>
+    <div class="zones-legend"><span class="zl zl-deficit">дефицит</span><span class="zl zl-balance">баланс</span><span class="zl zl-reserve">резерв</span></div>
 
     <div class="load-row">
       <div class="load">
@@ -298,6 +316,7 @@
       </div>
     </div>
     <div style="color:var(--muted);font-size:12.5px;margin-top:14px">Ёмкость одного менеджера — 7 полезных часов за смену. Выше 7 ч на человека начинается дефицит: люди не успевают, первое касание уезжает в часы.</div>
+    <div class="outsource-note">Как сейчас на аутсорсе: <b>12</b> менеджеров в штате, <b>9,2</b> в смене, на одного менеджера — <b>118</b> сообщений и <b>96</b> попыток звонка в день, <b>128</b> минут телефона и <b>6,2</b> часа фиксированной активности при 8-часовой смене.</div>
   </div>
 
   <div class="staff">
